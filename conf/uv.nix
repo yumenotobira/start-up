@@ -1,7 +1,8 @@
-{ config, pkgs, ... }:
+{ config, pkgs, pkgs-unstable, ... }:
 
 {
-  home.packages = with pkgs; [
-    uv
+  home.packages = [
+    # 安定版チャネルの uv は古いため unstable から取る
+    pkgs-unstable.uv
   ];
 }
